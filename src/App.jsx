@@ -1,4 +1,5 @@
 import { BrowserRouter } from 'react-router-dom';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
@@ -15,6 +16,7 @@ export default function App() {
             <InterviewProvider>
               <ScrollToTop />
               <AppRoutes />
+              <SpeedInsights />
             </InterviewProvider>
           </ToastProvider>
         </AuthProvider>
