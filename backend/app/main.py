@@ -1,6 +1,7 @@
 """InterviewAI FastAPI application."""
 
 import logging
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -20,7 +21,12 @@ logger = logging.getLogger("interviewai")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    if settings.AUTO_CREATE_TABLES:
+    if os.environ.get("VERCEL") and not settings.is_postgres:
+        logger.warning(
+            "Running on Vercel without a PostgreSQL DATABASE_URL. "
+            "Configure DATABASE_URL / POSTGRES_URL for persistent storage."
+        )
+    elif settings.AUTO_CREATE_TABLES:
         init_db()
         logger.info("Database tables verified")
     yield
@@ -74,6 +80,7 @@ def root() -> dict:
 
 
 @app.get("/health", response_model=HealthResponse, tags=["System"])
+@app.get("/api/health", response_model=HealthResponse, tags=["System"])
 def health() -> dict:
     return {"status": "ok", "app": settings.APP_NAME, "environment": settings.ENVIRONMENT}
 
