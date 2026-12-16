@@ -1,9 +1,7 @@
 import { apiRequest } from './api';
 
-const FALLBACK_AGENT_ID = 'agent_8101m9a4dvz4e1fsp1gt8k3y6f92';
-
 export const VOICE_AGENT = {
-  id: import.meta.env.VITE_ELEVENLABS_AGENT_ID || FALLBACK_AGENT_ID,
+  id: import.meta.env.VITE_ELEVENLABS_AGENT_ID || '',
   name: 'Alex',
   role: 'AI Interviewer',
   languages: 'English · Tamil · Tanglish',

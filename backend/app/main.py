@@ -12,7 +12,21 @@ from fastapi.responses import JSONResponse
 
 from app.core.config import settings
 from app.database.connection import init_db
-from app.routes import ai, analytics, auth, interviews, profile, results, voice, websocket
+from app.routes import (
+    ai,
+    analytics,
+    auth,
+    coding,
+    interviews,
+    jobs,
+    profile,
+    results,
+    resume,
+    roadmap,
+    system_design,
+    voice,
+    websocket,
+)
 from app.schemas.common import HealthResponse
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -93,6 +107,11 @@ api_routers = [
     voice.router,
     results.router,
     analytics.router,
+    resume.router,
+    jobs.router,
+    coding.router,
+    system_design.router,
+    roadmap.router,
 ]
 for api_router in api_routers:
     app.include_router(api_router, prefix="/api")

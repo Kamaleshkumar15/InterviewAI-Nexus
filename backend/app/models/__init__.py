@@ -4,6 +4,13 @@ from app.models.interview import Interview
 from app.models.profile import UserProfile
 from app.models.question import InterviewQuestion
 from app.models.result import InterviewResult
+from app.models.studio import (
+    CodingSubmission,
+    JobAnalysis,
+    ResumeAnalysis,
+    RoadmapProgress,
+    SystemDesign,
+)
 from app.models.user import User
 
 __all__ = [
@@ -14,4 +21,9 @@ __all__ = [
     "InterviewAnswer",
     "InterviewResult",
     "InterviewFeedback",
+    "ResumeAnalysis",
+    "JobAnalysis",
+    "CodingSubmission",
+    "SystemDesign",
+    "RoadmapProgress",
 ]

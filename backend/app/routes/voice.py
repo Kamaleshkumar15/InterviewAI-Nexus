@@ -45,7 +45,12 @@ async def transcribe(
     file: UploadFile = File(...),
     current_user: User = Depends(get_current_user),
 ) -> dict:
-    if file.content_type and file.content_type not in ALLOWED_AUDIO_TYPES:
+    base_content_type = (
+        file.content_type.split(";", 1)[0].strip().lower()
+        if file.content_type
+        else None
+    )
+    if base_content_type and base_content_type not in ALLOWED_AUDIO_TYPES:
         raise HTTPException(
             status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
             detail=f"Unsupported audio type '{file.content_type}'",
@@ -60,7 +65,7 @@ async def transcribe(
         )
 
     try:
-        result = await transcribe_audio(audio, file.filename or "answer.webm", file.content_type)
+        result = await transcribe_audio(audio, file.filename or "answer.webm", base_content_type)
     except ExternalServiceError as exc:
         raise HTTPException(status_code=exc.status_code, detail=exc.message) from exc
     return result

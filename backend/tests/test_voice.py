@@ -8,6 +8,16 @@ def test_transcribe_without_api_key_returns_503(client, auth):
     assert "OPENAI_API_KEY" in response.json()["detail"]
 
 
+def test_transcribe_accepts_codec_parameter_in_content_type(client, auth):
+    response = client.post(
+        "/api/voice/transcribe",
+        headers=auth["headers"],
+        files={"file": ("answer.webm", b"fake-audio-bytes", "audio/webm;codecs=opus")},
+    )
+    assert response.status_code == 503
+    assert "OPENAI_API_KEY" in response.json()["detail"]
+
+
 def test_transcribe_rejects_unsupported_type(client, auth):
     response = client.post(
         "/api/voice/transcribe",
